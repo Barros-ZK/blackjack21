@@ -9,7 +9,7 @@ export default class RodadaRepository {
     }
 
     async criar(rodada) {
-        const sql = "insert into tb_rodada (rod_codigobaralho, rod_dtinicio, rod_dtfim, sal_id) values (?, sysdate, null, ?)";
+        const sql = "insert into tb_rodada (rod_codigobaralho, rod_dtinicio, rod_dtfim, sal_id) values (?, sysdate(), null, ?)";
         const valores = [rodada.rod_codigobaralho, rodada.sal_id];
 
         const idGerado = await this.#banco.ExecutaComandoLastInserted(sql, valores);
@@ -22,7 +22,7 @@ export default class RodadaRepository {
     }
 
     async terminar(id) {
-        const sql = "update tb_rodada set rod_dtfim = systime where rod_id = ?";
+        const sql = "update tb_rodada set rod_dtfim = sysdate() where rod_id = ?";
         const valores = [id];
 
         const result = this.#banco.ExecutaComandoNonQuery(sql, valores);

@@ -16,7 +16,26 @@ export default class RodadaEntity extends Entity {
         this.#sal_id = sal_id;
     }
 
+    get rod_id() {
+        return this.#rod_id;
+    }
+    get rod_codigobaralho() {
+        return this.#rod_codigobaralho;
+    }
+    get rod_dtinicio() {
+        return this.#rod_dtinicio;
+    }
+    get rod_dtfim() {
+        return this.#rod_dtfim;
+    }
+    get sal_id() {
+        return this.#sal_id;
+    }
+    set rod_id(valor) {
+        this.#rod_id = valor;
+    }
+
     static toMap(row) {
-        return new SalaEntity(row["rod_id"], row["rod_codigobaralho"], row["rod_dtinicio"], row["rod_dtfim"], row["sal_id"]);
+        return new RodadaEntity(row["rod_id"], row["rod_codigobaralho"], row["rod_dtinicio"], row["rod_dtfim"], row["sal_id"]);
     }
 }

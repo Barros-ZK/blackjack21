@@ -9,7 +9,7 @@ export default class SalaRepository {
     }
 
     async listar() {
-        const sql = "select s.sal_id, s.sal_nome, u.usu_nome from tb_sala s inner join tb_usuario u on s.usu_id = u.usu_id";
+        const sql = "select s.sal_id, s.sal_nome, u.usu_nome as usu_id from tb_sala s inner join tb_usuario u on s.usu_id = u.usu_id";
         const rows = await this.#banco.ExecutaComando(sql);
         let lista = [];
         if(rows.length > 0) {

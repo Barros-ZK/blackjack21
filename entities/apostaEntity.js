@@ -14,6 +14,22 @@ export default class ApostaEntity extends Entity {
         this.#rod_id = rod_id;
     }
 
+    get apo_id() {
+        return this.#apo_id;
+    }
+    get apo_valor() {
+        return this.#apo_valor;
+    }
+    get par_id() {
+        return this.#par_id;
+    }
+    get rod_id() {
+        return this.#rod_id;
+    }
+    set apo_id(valor) {
+        this.#apo_id = valor;
+    }
+
     static toMap(row) {
         return new ApostaEntity(row["apo_id"], row["apo_valor"], row["par_id"], row["rod_id"]);
     }

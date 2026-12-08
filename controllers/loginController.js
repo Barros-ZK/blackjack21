@@ -15,7 +15,7 @@ export default class LoginController {
                 let usuario = await this.#repoUsua.obterPorEmailSenha(email, senha);
                 if(usuario) {
                     let middleware = new AutenticacaoMiddleware();
-                    let token = middleware.gerarJWT(usuario.id);
+                    let token = middleware.gerarJWT(usuario.usu_id);
                     res.cookie("token-blackjack", token, { httpOnly: true });
                     return res.status(200).json({token: token});
                 } else {
@@ -27,6 +27,19 @@ export default class LoginController {
         } catch(ex) {
             console.log(ex);
             return res.status(500)
+        }
+    }
+
+    async usuario(req, res) {
+        try{
+            if(req.usuario)
+                return res.status(200).json(req.usuario);
+            else
+                throw new Error("Erro ao obter o usuário!");
+        }
+        catch(ex) {
+            console.log(ex);
+            return res.status(500).json({msg: "Erro ao obter o usuário"})
         }
     }
 }

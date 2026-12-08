@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import UsuarioRepository from '../repositories/usuarioRepository.js';
-const SEGREDO = "jackpot"
+const SEGREDO = "jackpot";
 export default class AutenticacaoMiddleware {
 
     gerarJWT(id) {

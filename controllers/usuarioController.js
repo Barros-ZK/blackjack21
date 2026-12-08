@@ -8,6 +8,20 @@ export default class UsuarioController {
         this.#repoUsua = new UsuarioRepository();
     }
     
+    async obterPorId(req, res) {
+        try {
+            const {id} = req.params;
+            const usuario = await this.#repoUsua.obterPorId(id);
+            if(usuario == null) 
+                return res.status(204).json({msg: "Nenhum usuário encontrado!"});
+
+            return res.status(200).json(usuario);
+        } catch(ex) {
+            console.log(ex);
+            return res.status(500).json({msg: "Erro interno no servidor!"});
+        }
+    }
+
     async cadastrar(req, res) {
         try {
             const {nome, email, senha} = req.body;

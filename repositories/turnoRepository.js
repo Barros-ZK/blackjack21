@@ -1,7 +1,7 @@
 import Database from "../db/database.js";
 import TurnoEntity from "../entities/turnoEntity.js";
 
-export default class SalaRepository {
+export default class TurnoRepository {
     #banco;
 
     constructor() {
@@ -14,7 +14,7 @@ export default class SalaRepository {
 
         const idGerado = await this.#banco.ExecutaComandoLastInserted(sql, valores);
         if(idGerado) {
-            sala.sal_id = idGerado;
+            turno.tur_id = idGerado;
             return true;
         }
 
@@ -22,8 +22,10 @@ export default class SalaRepository {
     }
 
     async obterPorParticipanteRodada(participante, rodada) {
-        const sql = "select * from tb_turno where par_id = ? and rod_id = ?";
-        const valores = [participante, rodada];
+        const sql = participante == null
+            ? "select * from tb_turno where par_id is null and rod_id = ?"
+            : "select * from tb_turno where par_id = ? and rod_id = ?";
+        const valores = participante == null ? [rodada] : [participante, rodada];
 
         const rows = await this.#banco.ExecutaComando(sql, valores);
         if(rows.length > 0) {

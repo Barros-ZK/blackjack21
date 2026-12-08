@@ -1,36 +1,32 @@
 'use client'
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { ApiClient } from "@/utils/apiClient";
 
 export default function EntrarSala() {
     const [salas, setSalas] = useState([]);
     async function carregarSalas() {
-        const response = await fetch("http://localhost:5000/salas", {
-            method: "GET"
-        })
-        const corpo = await response.json();
-        setSalas(corpo);
+        let corpo = await ApiClient.get("/sala");
+        if(corpo) {                   
+            setSalas(corpo);
+        }
     }
 
     useEffect(() => {
         carregarSalas();
     }, [])
 
-    async function entrar() {
-        const obj = {sala: event.currentTarget.dataset.sala}
+    const router = useRouter();
+
+    async function entrar(sala) {
+        const obj = {sala: sala}
         if(obj.sala) {
-            let response = await fetch("http://localhost:5000/participante", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(obj)
-            });
-            console.log(response);
-            if(response.ok) {
-                alert("Você entrou na sala");
-                window.location.href = `http://localhost:3000/sala/${data.sala}`;
-            }
-            else {
+            const resposta = await ApiClient.post("/participante", obj);
+            if(resposta) {
+                toast.success("Entrou na sala com sucesso!");
+                router.replace(`/salas/${resposta.sal_id}`);
+            } else {
                 alert("Erro ao entrar, tente novamente")
             }
         }
@@ -54,7 +50,7 @@ export default function EntrarSala() {
                                 <td>{value.sal_id}</td>
                                 <td>{value.sal_nome}</td>
                                 <td>{value.usu_id}</td>
-                                <td><button onClick={entrar} data-sala={value.sal_id}>Entrar</button></td>
+                                <td><button onClick={() => entrar(value.sal_id)} className="btn btn-success">Entrar</button></td>
                             </tr>
                         })
                     }
