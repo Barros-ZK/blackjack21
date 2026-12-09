@@ -11,6 +11,29 @@
     }
   ],
   "paths": {
+    "/login/cookie": {
+      "get": {
+        "tags": [
+          "Login"
+        ],
+        "summary": "Obtém o usuário logado a partir do cookie de autenticação",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
     "/login/": {
       "post": {
         "tags": [
@@ -88,16 +111,129 @@
         }
       }
     },
-    "/rodada/": {
-      "post": {
+    "/participante/{usuario}/{sala}": {
+      "get": {
         "tags": [
           "Participante"
         ],
-        "summary": "Criar novo participante",
+        "summary": "Obter participante por id de usuário e sala",
+        "description": "",
+        "parameters": [
+          {
+            "name": "usuario",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sala",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/rodada/jogadores/{sala}": {
+      "get": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Pegar jogadores",
+        "description": "",
+        "parameters": [
+          {
+            "name": "sala",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/rodada/cartas/{rodada}": {
+      "get": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Pegar cartas",
+        "description": "",
+        "parameters": [
+          {
+            "name": "rodada",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/rodada/criar": {
+      "post": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Criar rodada",
         "description": "",
         "responses": {
           "201": {
             "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
           },
           "401": {
             "description": "Unauthorized"
@@ -116,6 +252,181 @@
                 "type": "object",
                 "properties": {
                   "sala": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rodada/aposta": {
+      "post": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Criar aposta",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "par_id": {
+                    "example": "any"
+                  },
+                  "rod_id": {
+                    "example": "any"
+                  },
+                  "valorAposta": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rodada/primeirasCarta": {
+      "post": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Pegar primeiras carta",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "par_id": {
+                    "example": "any"
+                  },
+                  "rod_id": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rodada/carta": {
+      "post": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Pegar uma carta",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "par_id": {
+                    "example": "any"
+                  },
+                  "rod_id": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rodada/encerrar": {
+      "post": {
+        "tags": [
+          "Rodada"
+        ],
+        "summary": "Encerrar rodada",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rod_id": {
+                    "example": "any"
+                  },
+                  "pontuacoes": {
                     "example": "any"
                   }
                 }
@@ -151,6 +462,9 @@
         }
       },
       "post": {
+        "tags": [
+          "Sala"
+        ],
         "summary": "Criar uma sala",
         "description": "",
         "responses": {
@@ -177,6 +491,41 @@
                 "type": "object",
                 "properties": {
                   "nome": {
+                    "example": "any"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Sala"
+        ],
+        "summary": "Encerrar uma sala",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
                     "example": "any"
                   }
                 }
@@ -235,12 +584,6 @@
           },
           "400": {
             "description": "Bad Request"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "404": {
-            "description": "Not Found"
           },
           "500": {
             "description": "Internal Server Error"
