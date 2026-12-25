@@ -46,7 +46,7 @@ export default function FormSignin() {
 
     return (
         <div>
-            <h1 className="d-flex justify-content-center">Entrar</h1>
+            <h1 className="d-flex justify-content-center">Entrar na sua conta</h1>
             <div className="d-flex justify-content-center">
                 <div className="col-md-6">
                     <div className="form-group">
@@ -66,7 +66,7 @@ export default function FormSignin() {
 
             <div className="d-flex justify-content-center">
                 <button onClick={entrar} className="btn btn-primary m-1">Entrar</button>
-                <Link href="/login/signin" className="btn btn-secondary m-1">Criar conta</Link>
+                <Link href="/login/signin" className="btn btn-secondary m-1">Criar uma conta</Link>
             </div>
         </div>
     )

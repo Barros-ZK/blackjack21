@@ -19,10 +19,9 @@ export default function FormSignin() {
             senha: senha.current.value
         }
 
-        const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(obj.email);
-
-        if(emailValido) {
-            if(obj.nome && obj.email && obj.senha) {
+        if(obj.nome && obj.email && obj.senha) {
+            const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(obj.email);
+            if(emailValido) {
                 const resposta = await ApiClient.post("/usuario", obj);
                 if(resposta) {
                     toast.success("Usuário criado");
@@ -34,10 +33,10 @@ export default function FormSignin() {
                     alert("Erro ao criar usuário, tente novamente")
                 }
             } else {
-                alert("Todos os campos devem estar preenchidos");
+                alert("Digite um e-mail válido, possuindo os caracteres @ e . em ordem");
             }
         } else {
-            alert("Digite um e-mail válido, possuindo os caracteres @ e . em ordem");
+            alert("Todos os campos devem estar preenchidos");
         }
     }
 
@@ -63,7 +62,7 @@ export default function FormSignin() {
 
             <div className="d-flex justify-content-center">
                 <button onClick={criar} className="btn btn-primary m-1">Criar</button>
-                <Link href="/login" className="btn btn-secondary m-1">Voltar</Link>
+                <Link href="/login" className="btn btn-secondary m-1">Entrar em uma conta</Link>
             </div>
         </div>
     )
