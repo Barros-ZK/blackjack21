@@ -1,7 +1,7 @@
 import toast from "react-hot-toast";
 export class ApiClient {
 
-    static baseUrl = "http://localhost:5000";
+    static baseUrl = "https://trombone-print-fantasy.ngrok-free.dev";
 
     static headers = {
         "Content-Type": "application/json"
