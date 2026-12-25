@@ -29,13 +29,6 @@ export default function FormSignin() {
                 } else {
                     alert("Erro ao entrar, tente novamente")
                 }
-                const response = await fetch("http://localhost:5000/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(obj)
-                });
             } else {
                 alert("As senhas informadas são diferentes");
             }
