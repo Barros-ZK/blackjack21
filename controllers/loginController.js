@@ -16,7 +16,12 @@ export default class LoginController {
                 if(usuario) {
                     let middleware = new AutenticacaoMiddleware();
                     let token = middleware.gerarJWT(usuario.usu_id);
-                    res.cookie("token-blackjack", token, { httpOnly: true });
+                    res.cookie("token-blackjack", token, {
+                        httpOnly: true,
+                        secure: true,
+                        sameSite: "none",
+                        path: "/"
+                    });
                     return res.status(200).json({token: token});
                 } else {
                     return res.status(404).json({msg: "Usuário não encontrado!"});
