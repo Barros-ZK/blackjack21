@@ -19,12 +19,12 @@ import http from 'http';
 const server = http.createServer(app);
 import { Server } from 'socket.io';
 import socketInit from './sockets/socket.js';
-const io = new Server(server, { cors: { origin: "http://localhost:3000", credentials: true } });
+const io = new Server(server, { cors: { origin: ['http://localhost:3000', 'https://blackjack21-nu.vercel.app'], credentials: true } });
 socketInit(io);
 
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({origin: "http://localhost:3000", credentials: true}))
+app.use(cors({origin: ['http://localhost:3000', 'https://blackjack21-nu.vercel.app'], credentials: true}))
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(outputJson));
 app.use(express.static(__dirname + '/public'));
 
